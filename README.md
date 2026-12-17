@@ -24,6 +24,8 @@ npx serve .
 
 The next product increments are authentication, real learner progress persistence, lesson pages, question banks, cohort discussions, and an instructor/admin workspace.
 
+See [`WORKFLOW.md`](WORKFLOW.md) or the live [How it works](https://arunvithyasegar.github.io/cfa-learning-community/workflow.html) page for the learner, content, community, moderation, and operating workflows.
+
 ## License
 
 MIT
