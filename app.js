@@ -12,7 +12,11 @@ const subjects = [
 ];
 
 const grid = document.querySelector('#curriculumGrid');
-grid.innerHTML = subjects.map(([title, description, lessons, icon]) => `<article class="curriculum-card"><div class="subject-icon">${icon}</div><h3>${title}</h3><p>${description}</p><div class="card-meta"><span>${lessons}</span><span>Start →</span></div></article>`).join('');
+grid.innerHTML = subjects.map(([title, description, lessons, icon]) => {
+  const wrapper = title.startsWith('Ethics') ? 'a' : 'article';
+  const href = wrapper === 'a' ? ' href="ethics.html"' : '';
+  return `<${wrapper} class="curriculum-card"${href}><div class="subject-icon">${icon}</div><h3>${title}</h3><p>${description}</p><div class="card-meta"><span>${lessons}</span><span>${wrapper === 'a' ? 'Open course →' : 'Start →'}</span></div></${wrapper}>`;
+}).join('');
 
 const toast = document.querySelector('#toast');
 function notify(message) { toast.textContent = message; toast.classList.add('show'); window.clearTimeout(notify.timer); notify.timer = window.setTimeout(() => toast.classList.remove('show'), 2800); }
