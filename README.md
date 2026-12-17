@@ -2,6 +2,8 @@
 
 CFA Community is a focused learning home for CFA candidates at every level. The first release is a lightweight, responsive LMS landing experience for CFA Level I, with the content model ready to expand to Levels II and III.
 
+The Level I map is informed by private reference material supplied by the project owner. See [`references/README.md`](references/README.md) for the copyright-safe contribution policy.
+
 ## Included
 
 - CFA Level I curriculum overview

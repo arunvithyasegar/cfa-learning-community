@@ -61,6 +61,10 @@ mlruns/
 .link-cache.json
 .claude/
 
+# Private reference books; never publish these by accident.
+references/*.epub
+references/*.pdf
+
 # CFA Community local files
 node_modules/
 .env

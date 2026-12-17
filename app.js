@@ -7,7 +7,8 @@ const subjects = [
   ['Equity Investments','Learn the tools used to value and compare companies.','11 lessons','Eq'],
   ['Fixed Income','Understand bonds, yields, credit, and the mechanics of debt markets.','10 lessons','FI'],
   ['Derivatives','Build a working intuition for forwards, futures, options, and swaps.','7 lessons','D'],
-  ['Portfolio Management','Bring it together: risk, return, allocation, and investor objectives.','13 lessons','P']
+  ['Alternative Investments','Explore private capital, real assets, and hedge-fund strategies.','8 lessons','AI'],
+  ['Portfolio Construction','Bring it together: risk, return, allocation, and investor objectives.','13 lessons','PC']
 ];
 
 const grid = document.querySelector('#curriculumGrid');
