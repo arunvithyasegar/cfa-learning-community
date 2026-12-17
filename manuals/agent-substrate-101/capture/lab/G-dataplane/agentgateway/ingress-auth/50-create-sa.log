@@ -1,3 +1,0 @@
-error: failed to create serviceaccount: serviceaccounts "atenet-client" already exists
-pod/right-id configured
-pod/right-id condition met

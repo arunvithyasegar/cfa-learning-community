@@ -1,3 +1,0 @@
-install:
-  kagent:
-    valuesFiles: [kagent-values.yaml]

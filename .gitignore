@@ -61,6 +61,16 @@ mlruns/
 .link-cache.json
 .claude/
 
+# CFA Community local files
+node_modules/
+.env
+.env.*
+.vercel/
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
+
 # Keep local Claude settings ignored, but publish the portable tutor mirrors
 # and their runtime references so a fresh clone can discover them.
 !.claude/

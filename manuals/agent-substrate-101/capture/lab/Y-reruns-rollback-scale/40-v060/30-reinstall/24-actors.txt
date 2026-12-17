@@ -1,1 +1,0 @@
-Error: failed to connect to ate-api-server: getting api service: services "api" not found

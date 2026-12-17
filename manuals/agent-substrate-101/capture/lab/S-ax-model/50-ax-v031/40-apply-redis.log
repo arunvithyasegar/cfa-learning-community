@@ -1,3 +1,0 @@
-namespace/ax031-system created
-deployment.apps/ax-redis created
-service/ax-redis created

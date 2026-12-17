@@ -1,3 +1,0 @@
-$ sglang version
-sglang version: 1.0.0
-git revision: N/A
