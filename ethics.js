@@ -11,6 +11,59 @@ const modules = [
   ['10','Applying the Code and Standards','Integrated scenarios require you to identify the duty, affected party, facts that matter, and a defensible action.','Practice writing a short decision record: facts, standard, action, escalation, and follow-up.',['Cross-standard case analysis','Professionalism and markets','Clients, employers, and conflicts','Candidate responsibilities']]
 ];
 
+const moduleContent = {
+  '01': [
+    ['Why ethics matters','Investment decisions are made under uncertainty, and clients often cannot observe every judgment behind a recommendation. Ethical behavior narrows the gap between what a professional knows and what a client is entitled to rely on.'],
+    ['Trust and incentives','Trust is strengthened when incentives, assumptions, and limitations are made visible. When a target, bonus, or relationship creates pressure, pause and ask who bears the risk of the decision.'],
+    ['A repeatable decision check','Name the facts, identify who may be affected, compare the action with law and professional duties, then decide, document, and escalate where needed. The framework is a discipline for judgment, not a substitute for it.']
+  ],
+  '02': [
+    ['Principles and conduct','A professional code describes the character expected from a market participant; standards translate that character into choices that can be observed and reviewed. Use both when a situation is not covered by a single rule.'],
+    ['The rule hierarchy','Check applicable law, regulation, firm policy, client mandate, and professional standards together. If requirements conflict, identify the stricter applicable obligation and record the reasoning.'],
+    ['Making standards operational','Policies such as restricted lists, disclosure registers, training, and supervisory review turn ethical intentions into repeatable controls. Good controls make the right action easier before a problem occurs.']
+  ],
+  '03': [
+    ['Knowledge of the law','Professionals must keep their working knowledge current and should not rely on a convenient interpretation without checking the relevant rule. If a conflict is suspected, seek compliance guidance and step away from the activity when necessary.'],
+    ['Independence and honest representation','Research should not be changed to satisfy an issuer, sales target, or compensation pressure. Qualifications, performance history, services, and sources must be described accurately, including the limits of an analysis.'],
+    ['Integrity and competence','Misconduct can be professional or personal when it damages trust in the individual or the profession. Competence is maintained through relevant learning, careful work, and recognizing when a new product or role exceeds current knowledge.']
+  ],
+  '04': [
+    ['Material nonpublic information','Information is dangerous when it is both not broadly available and important enough that a reasonable investor could change a decision because of it. When in doubt, stop trading, restrict circulation, and escalate through the information-control process.'],
+    ['Building a legitimate mosaic','Independent conclusions may combine public records, industry observations, and nonmaterial private details. The key is to keep the research process documented and avoid using a private fact that is important on its own.'],
+    ['Avoiding artificial prices','Trading that creates a misleading appearance of demand, supply, volume, or price can damage market integrity. Promotion, personal trading, and order behavior should be reviewed for intent and likely market effect, not only for profit.']
+  ],
+  '05': [
+    ['Loyalty, prudence, and care','A client relationship is a responsibility to act with care, not a promise that every investment will work. Identify the actual client, follow the mandate, seek good execution, and avoid using client assets to serve another interest.'],
+    ['Fair dealing and suitability','Fairness means applying a consistent process when distributing recommendations, allocations, and opportunities. Suitability requires the full profile: objectives, risk capacity, risk tolerance, time horizon, liquidity, taxes, legal constraints, and the rest of the portfolio.'],
+    ['Performance and confidentiality','Performance communication should explain methodology, periods, selection, and material assumptions. Keep client information private unless disclosure is authorized or required by law, and use secure processes for accidental disclosures.']
+  ],
+  '06': [
+    ['Loyalty while employed','Respect the employer’s legitimate interests, protect confidential information, and do not divert opportunities or clients while still employed. Preparing to leave is different from competing or taking firm property before departure.'],
+    ['Outside compensation','Any additional payment, benefit, or incentive connected to professional work should be disclosed to the employer and approved before acceptance. The purpose is to let the employer assess conflicts and influence on judgment.'],
+    ['Supervising people and processes','Supervisors are responsible for reasonable controls, clear training, monitoring, and prompt action when a violation is found. Delegation does not remove the duty to supervise.']
+  ],
+  '07': [
+    ['Diligence and reasonable basis','Before making a recommendation, evaluate the quality and relevance of the data, method, assumptions, and downside cases. A successful outcome does not prove that the original process was sound.'],
+    ['Communicating an analysis','Separate facts, estimates, opinions, and scenario results. Explain material risks, fees, model limitations, and changes to the investment process in language the intended audience can understand.'],
+    ['Records that can be reviewed','Retain the inputs, calculations, approvals, sources, versions, and client communications needed to reconstruct the decision. A clear record protects both the client and the professional when facts are later disputed.']
+  ],
+  '08': [
+    ['Avoid, manage, disclose','The strongest conflict control is to remove the conflict. If it remains, disclose it prominently, describe its possible effect, and use firm controls rather than assuming disclosure alone solves every problem.'],
+    ['Priority of transactions','Client trades generally take priority over personal trades when an opportunity or information could affect both. Pre-clearance, restricted lists, blackout periods, and independent review reduce the chance of front-running or favoritism.'],
+    ['Referral arrangements','A referral fee or noncash benefit can influence a recommendation. Disclose who pays, what is received, and how the arrangement may affect the service or cost before the client relies on it.']
+  ],
+  '09': [
+    ['Protecting program integrity','Candidates and members must not share exam questions, answer patterns, testing-room details, or other information that gives another person an unfair advantage. Private groups do not make restricted content safe to distribute.'],
+    ['Using status accurately','Describe candidacy, membership, and the designation precisely. Do not imply that passing one level, being registered, or being associated with a society means a status that has not actually been earned.'],
+    ['Professional behavior outside the desk','The obligation to protect trust includes conduct as a candidate, volunteer, society participant, and online community member. Follow program rules and raise suspected breaches through the proper channel.']
+  ],
+  '10': [
+    ['Read the case before naming a rule','Start with the facts: role, client, information source, timing, incentive, and action taken. Then identify the affected party and the duty that best explains the risk.'],
+    ['Choose a defensible response','Prefer actions that protect clients and market integrity, reduce conflicts, preserve records, and invite appropriate review. A strong answer explains both what to do now and what control prevents recurrence.'],
+    ['Write the decision record','Summarize the facts, applicable duty, options considered, selected action, disclosure or escalation, and follow-up owner. This makes ethical reasoning reviewable instead of dependent on memory.']
+  ]
+};
+
 const questions = [
   { module:'01 · Ethics and trust', prompt:'An analyst notices that a proposed action is legal but would make a client believe a forecast is more certain than it is. What is the strongest first response?', options:['Proceed because legality is the only enforceable threshold.','Reframe the communication so uncertainty and assumptions are clear.','Ask the client to sign a waiver and proceed unchanged.','Remove the forecast and provide no explanation.'], answer:1, why:'Ethical practice can require more than the legal minimum. Clear communication protects informed decision-making.' },
   { module:'03 · Professionalism', prompt:'A local rule is less demanding than the requirements of the analyst’s firm policy. Which approach is most defensible?', options:['Follow the less demanding rule because it is local.','Choose whichever rule is easiest to explain later.','Follow the more demanding applicable requirement and document it.','Ignore both rules until a supervisor gives written instructions.'], answer:2, why:'When requirements differ, the professional should comply with the more demanding applicable standard.' },
@@ -24,7 +77,7 @@ const questions = [
   { module:'02 · Code and Standards', prompt:'Which statement best describes the relationship between the Code and the Standards?', options:['The Code applies only to charterholders, not candidates.','The Code gives broad principles and the Standards define professional duties in practice.','The Standards replace local law.','The Code is optional when firm policy is stricter.'], answer:1, why:'The Code expresses broad ethical commitments, while the Standards provide more specific professional expectations.' }
 ];
 
-document.querySelector('#moduleGrid').innerHTML = modules.map(([number,title,summary,focus,topics]) => `<article class="module-card"><span class="module-number">${number}</span><div><h3>${title}</h3><p>${summary}</p><div class="module-focus"><strong>Study focus</strong><span>${focus}</span></div><div class="module-topics"><strong>Coverage</strong><div>${topics.map(topic => `<span>${topic}</span>`).join('')}</div></div></div></article>`).join('');
+document.querySelector('#moduleGrid').innerHTML = modules.map(([number,title,summary,focus,topics]) => `<article class="module-card"><span class="module-number">${number}</span><div><h3>${title}</h3><p>${summary}</p><div class="module-focus"><strong>Study focus</strong><span>${focus}</span></div><div class="module-topics"><strong>Coverage</strong><div>${topics.map(topic => `<span>${topic}</span>`).join('')}</div></div><div class="module-lessons"><strong>Module notes</strong>${moduleContent[number].map(([lesson,body]) => `<section><h4>${lesson}</h4><p>${body}</p></section>`).join('')}</div></div></article>`).join('');
 let score = 0;
 document.querySelector('#quizList').innerHTML = questions.map((question, index) => `<article class="question-card" data-question="${index}"><div class="question-top"><span class="label">${question.module}</span><span class="question-number">${index + 1}/10</span></div><h3>${question.prompt}</h3><div class="options">${question.options.map((option, optionIndex) => `<button class="option" data-option="${optionIndex}">${String.fromCharCode(65 + optionIndex)}. ${option}</button>`).join('')}</div><p class="answer-note" hidden>${question.why}</p></article>`).join('');
 document.querySelectorAll('.question-card').forEach(card => card.addEventListener('click', event => {
