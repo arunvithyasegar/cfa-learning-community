@@ -63,16 +63,98 @@ const head=(tag,title,copy)=>'<section class="head"><p class="eyebrow">'+tag+'</
 const td=(id)=>starter.filter(x=>x.topic===id);
 const countDone=()=>Object.keys(state.completed).length;
 const route=()=>location.hash.replace(/^#/,'').split('/');
+const edition=String(window.folioEdition||2027);
+const volumes=window.folioVolumes;
+const bookRows=window.folioBookIndex;
+const bookGuides=window.folioGuides??{};
+const bookId=([v,n])=>v+'.'+n;
+const readingRoute=([v,n])=>'reading/'+v+'/'+n;
+const guideFor=row=>{
+ const g=bookGuides[bookId(row)];
+ return Array.isArray(g)&&g.length===4&&g.every(x=>typeof x==='string'&&x.trim())?g:null;
+};
+const mappedTopic=v=>topics.find(t=>t[3]===v);
+const guidedCount=bookRows.filter(guideFor).length;
+function sectionTitle(title,note){return '<div class="section-title"><h2>'+title+'</h2><small class="section-counter">'+note+'</small></div>';}
+function pathsCards(){
+ return '<div class="path-cards">'+[
+  ['01 / FIRST STEPS','New to finance','Start with cash flows, returns and risk before jumping into an entire topic.','path/beginner','Start with the foundations'],
+  ['02 / PLACEMENT','Already know the basics?','Answer one question per topic; use your misses to decide where to spend time.','path/diagnostic','Find your starting point'],
+  ['03 / FOCUSED STUDY','Working on a topic','Go straight to a worked lesson, a reading companion, or a practice drill.','path/topics','Choose a topic']
+ ].map(([tag,title,copy,to,cta])=>'<article class="card path-card"><p class="stage-label">'+tag+'</p><h3>'+title+'</h3><p>'+copy+'</p>'+link(to,cta)+'</article>').join('')+'</div>';
+}
+function compound(rate){
+ const path=Array.from({length:6},(_,i)=>{
+  const y=Math.round(91-(i===0?0:10000*((1+rate)**i-1))/110);return (i===0?'M':'L')+(16+i*27)+' '+Math.max(8,y);
+ }).join(' ');
+ return {path,end:Math.round(10000*(1+rate)**5).toLocaleString('en-IN')};
+}
 function home(){
  const next=starter.find(x=>!state.completed[x.id]);
  const acc=state.attempts.length?Math.round(100*state.attempts.filter(x=>x.ok).length/state.attempts.length)+'%':'—';
- return '<section class="hero"><div><p class="eyebrow">LEVEL I · 2027 TOPIC ROADMAP</p><h1>Learn it.<br>Then solve it.</h1><p>Work through short finance lessons, test your understanding, and turn mistakes into your next study session.</p><div class="bar">'+(next?link('lesson/'+next.id,'Continue learning','button primary'):link('learn','Open roadmap','button primary'))+link('practice','Start practice')+'</div></div><div class="metric"><p class="eyebrow">Your progress</p><strong>'+countDone()+' / '+starter.length+'</strong><progress aria-label="Learning progress" value="'+countDone()+'" max="'+Math.max(1,starter.length)+'"></progress><p>Starter lessons complete</p><p><b>'+acc+'</b> practice accuracy · <b>'+misses().length+'</b> to review</p></div></section>'+
- '<section><h2>Pick up where you are</h2><div class="grid"><article class="card"><span class="tag">01 · Learn</span><h3>See the whole roadmap</h3><p>Ten topic areas, exam weight ranges and your progress.</p>'+link('learn','Open roadmap')+'</article><article class="card"><span class="tag">02 · Apply</span><h3>Find the weak spots</h3><p>Start with a diagnostic, focus on a topic, or retry missed questions.</p>'+link('practice','Pick a practice mode')+'</article><article class="card"><span class="tag">03 · Create</span><h3>Write a better problem</h3><p>Create, test and export your own original questions.</p>'+link('studio','Open studio')+'</article></div></section>';
+ const {path,end}=compound(.08);
+ return '<section class="site-hero"><div><p class="kicker">Independent · Level I</p><h1>Finance from first principles.</h1><p class="lead">Read a lesson, work the numbers, and check that you can explain the result. A free study lab for the ten topics on the 2027 Level I roadmap.</p><div class="bar">'+link('start','Start learning','button primary')+link('catalog','Browse the catalog')+'</div><p class="sheet-labels"><span>'+starter.length+' original lessons</span><span>'+guidedCount+' reading guides</span><span>No sign-in</span></p></div>'+
+ '<section class="lab-preview" aria-labelledby="mini-lab-title"><div class="lab-preview-top"><span>INTERACTIVE FIGURE</span><span>01 · COMPOUNDING</span></div><div class="lab-preview-display"><div><h2 id="mini-lab-title">Time does the work.</h2><p class="formula">FUTURE VALUE = PRINCIPAL × (1 + RATE)<sup>YEARS</sup></p></div><svg class="lab-graph" viewBox="0 0 168 108" aria-hidden="true" focusable="false"><path class="lab-graph-grid" d="M16 8V91H151 M16 63H151 M16 36H151"/><path id="mini-curve" class="lab-graph-line" d="'+path+'"/></svg></div>'+
+ '<label for="mini-rate">Try a different annual rate</label><select id="mini-rate"><option value=".04">4%</option><option value=".08" selected>8%</option><option value=".12">12%</option><option value=".16">16%</option></select><p id="mini-value" class="mini-result" aria-live="polite">₹10,000 becomes ₹'+end+' in 5 years.</p></section></section>'+
+ '<section class="section-band">'+sectionTitle('Start where you are','Choose a learning path')+pathsCards()+'</section>'+
+ '<section class="section-band course-map"><div><p class="stage-label">THE COURSE MAP</p><h2>Ten topics.<br>One visible route.</h2><p class="muted">Learn, work an example, check yourself, then use what you missed to choose the next lesson.</p><div class="bar">'+link('learn','Explore the roadmap')+'</div></div><div class="roadmap-list">'+topics.map((t,i)=>'<a href="#learn/'+t[0]+'"><span>'+String(i+1).padStart(2,'0')+'</span>'+esc(t[1])+'</a>').join('')+'</div></section>'+
+ '<section class="course-progress" aria-labelledby="progress-title"><div class="progress-item"><h2 id="progress-title">Your study session</h2><p class="muted">Progress is saved only in this browser.</p></div><div class="progress-item"><strong>'+countDone()+' of '+starter.length+' lessons complete</strong><progress aria-label="Learning progress" value="'+countDone()+'" max="'+Math.max(1,starter.length)+'"></progress><p class="small">'+acc+' practice accuracy · '+misses().length+' to review</p>'+ (next?link('lesson/'+next.id,'Continue learning'):link('practice','Keep practicing'))+'</div></section>';
+}
+function paths(id){
+ if(id==='beginner'){
+  const seq=['quant','fsa','fixed','portfolio'].map(t=>td(t)[0]).filter(Boolean);
+  return head('LEARNING PATH / FOUNDATIONS','Start with the foundations','Build a small set of ideas you can reuse across the exam. The suggested path is cash flows, statements, pricing, then portfolio risk.')+
+   '<div class="bar">'+link('start','All paths')+(seq[0]?link('lesson/'+seq[0].id,'Begin the first lesson','button primary'):'')+'</div>'+
+   '<section class="card sheet"><h2>Study in this order</h2><ol class="path-steps">'+seq.map((q,i)=>'<li><span class="stage-label">'+String(i+1).padStart(2,'0')+'</span><div><a href="#lesson/'+q.id+'"><strong>'+esc(q.title)+'</strong></a><p class="muted">'+esc(q.objective)+'</p></div></li>').join('')+'</ol></section>';
+ }
+ if(id==='diagnostic')return head('LEARNING PATH / PLACEMENT','Find your starting point','Take ten original questions, one per topic. The results show the reasoning; the review queue keeps the misses for another try.')+
+  '<div class="bar">'+button('start','Start diagnostic','primary','diagnostic')+link('start','All paths')+'</div><article class="card sheet"><h2>What to do next</h2><p>Go back to the topic behind each mistake. Try the worked example, then answer the missed question again without looking at the solution.</p></article>';
+ if(id==='topics')return head('LEARNING PATH / FOCUSED STUDY','Choose a topic','Use the 2027 roadmap as a selector. Pick a topic to see lessons, drills, and the corresponding reading companion.')+
+  '<div class="bar">'+link('start','All paths')+link('catalog','Search the catalog')+'<a class="button" href="./bond-lab.html">Bond pricing lab</a></div><div class="grid">'+topics.map(t=>'<article class="card"><p class="stage-label">'+t[2]+'% WEIGHT</p><h3>'+esc(t[1])+'</h3>'+link('learn/'+t[0],'Open topic')+'</article>').join('')+'</div>';
+ return head('FOLIO / LEARNING PATHS','Start where you are','Choose a route based on what you already know. You can switch paths at any time.')+pathsCards();
+}
+function safelyDecode(v){try{return decodeURIComponent(v||'').slice(0,140);}catch{return '';}}
+function catalog(fragment){
+ const [encoded,...qs]=String(fragment||'').split('?');
+ const query=safelyDecode(encoded), filters=new URLSearchParams(qs.join('?'));
+ const topicFilter=topic(filters.get('topic'))?.[0]||'';
+ const kind=filters.get('kind');
+ return head('FOLIO / LIBRARY','Search the catalog',starter.length+' original lessons and '+bookRows.length+' '+esc(edition)+' reading references. Search by keyword, with filters for topic and material type.')+
+  '<div class="card"><div class="catalog-tools"><div><label for="catalog-query">Search titles and topics</label><input type="search" id="catalog-query" value="'+esc(query)+'" maxlength="140" placeholder="Try duration, returns or cost of capital"></div>'+
+  '<div><label for="catalog-topic">Topic</label><select id="catalog-topic"><option value="">All topics</option>'+topics.map(t=>'<option value="'+t[0]+'"'+(t[0]===topicFilter?' selected':'')+'>'+esc(t[1])+'</option>').join('')+'</select></div>'+
+  '<div><label for="catalog-kind">Material</label><select id="catalog-kind"><option value="">All materials</option><option value="lesson"'+(kind==='lesson'?' selected':'')+'>Original lessons</option><option value="reading"'+(kind==='reading'?' selected':'')+'>Reading companion</option></select></div></div>'+
+  '<div class="catalog-cta"><a href="#library">Browse by volume</a><a href="./reader.html">Read the field notes</a><a href="./bond-lab.html">Bond pricing lab</a></div></div>'+
+  '<p id="catalog-summary" class="catalog-note" role="status"></p><section class="catalog-results" id="catalog-hits" aria-label="Catalog results"></section>';
+}
+function norm(s){return String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();}
+const catalogRows=[
+ ...starter.map(q=>({title:q.title,t:q.topic,k:'lesson',subtitle:topic(q.topic)[1],link:'lesson/'+q.id})),
+ ...bookRows.map(r=>({title:r[3],t:mappedTopic(r[0])?.[0],k:'reading',subtitle:volumes.find(v=>v[0]===r[0])?.[1]+' · Vol. '+r[0]+' · printed p. '+r[2],link:readingRoute(r),guide:Boolean(guideFor(r))}))
+];
+function renderCatalog(){
+ const query=document.querySelector('#catalog-query').value.trim(), t=document.querySelector('#catalog-topic').value, kind=document.querySelector('#catalog-kind').value;
+ const words=norm(query).split(/ +/).filter(Boolean);
+ const hits=catalogRows.filter(r=>(!t||r.t===t)&&(!kind||r.k===kind)&&words.every(w=>norm(r.title+' '+r.subtitle+' '+(topic(r.t)?.[1]||'')).includes(w)))
+ .sort((a,b)=>(words.length?(score(b)-score(a)):0)||((a.k==='lesson'?0:1)-(b.k==='lesson'?0:1)));
+ function score(r){const title=norm(r.title);return words.filter(w=>title.includes(w)).length+(title.includes(words.join(' '))?2:0);}
+ document.querySelector('#catalog-summary').textContent=hits.length+' '+(hits.length===1?'result':'results');
+ const rows=hits.map(r=>'<li><div><a href="#'+r.link+'">'+esc(r.title)+'</a><small>'+esc(r.subtitle)+'</small></div><span class="result-kind">'+(r.k==='lesson'?'Original lesson':r.guide?esc(edition)+' reading guide':esc(edition)+' reference')+'</span></li>').join('');
+ document.querySelector('#catalog-hits').innerHTML=rows?'<ul class="result-list">'+rows+'</ul>':'<p class="card empty">No matches. Try a broader term or remove a filter.</p>';
+}
+function updateCatalogLocation(){
+ const term=document.querySelector('#catalog-query').value.trim().slice(0,140);
+ let encoded=''; try{encoded=encodeURIComponent(term);}catch{}
+ const filters=new URLSearchParams();
+ const t=document.querySelector('#catalog-topic').value, kind=document.querySelector('#catalog-kind').value;
+ if(t)filters.set('topic',t);if(kind)filters.set('kind',kind);
+ const search=filters.toString();
+ history.replaceState(null,'','#catalog'+(encoded||search?'/'+encoded+(search?'?'+search:''):''));
+ renderCatalog();
 }
 function roadmap(t){
  if(t){
   const items=td(t[0]);return head('LEVEL I · '+t[2]+'% EXAM WEIGHT',esc(t[1]),'Read the short lesson, work through the example, then answer without looking back.')+
-   '<div class="bar">'+link('learn','← All topics')+link('practice/'+t[0],'Practice this topic')+link('library/'+t[3],'2026 book reference')+'</div><section class="card sheet">'+items.map(x=>'<div class="task"><a href="#lesson/'+x.id+'">'+esc(x.title)+'</a><span>'+(state.completed[x.id]?'Complete':'Not done')+'</span></div>').join('')+'</section>';
+   '<div class="bar">'+link('learn','← All topics')+link('practice/'+t[0],'Practice this topic')+link('library/'+t[3],'Book companion')+(t[0]==='fixed'?' <a class="button" href="./bond-lab.html">Bond pricing lab</a>':'')+'</div><section class="card sheet">'+items.map(x=>'<div class="task"><a href="#lesson/'+x.id+'">'+esc(x.title)+'</a><span>'+(state.completed[x.id]?'Complete':'Not done')+'</span></div>').join('')+'</section>';
  }
  return head('ROADMAP · 2027','What to study next','The ten official 2027 topic areas are mapped here. The original lessons are a starter track, not full 2027 syllabus coverage.')+
   '<div class="grid">'+topics.map((t,i)=>{const n=td(t[0]),d=n.filter(x=>state.completed[x.id]).length;return '<article class="card"><span class="tag">'+String(i+1).padStart(2,'0')+' · '+t[2]+'%</span><h3>'+esc(t[1])+'</h3><p>'+d+' of '+n.length+' lessons complete</p><progress aria-label="'+esc(t[1])+' progress" value="'+d+'" max="'+Math.max(1,n.length)+'"></progress>'+link('learn/'+t[0],'Open topic')+'</article>';}).join('')+'</div>';
@@ -82,9 +164,9 @@ function mc(q,id=''){
 }
 function lesson(q){
  const following=td(q.topic)[td(q.topic).indexOf(q)+1];
- return head(esc(topic(q.topic)[1]),esc(q.title),esc(q.objective))+
+ return crumbs([['Catalog','catalog'],[topic(q.topic)[1],'learn/'+q.topic],[q.title]])+head(esc(topic(q.topic)[1]),esc(q.title),esc(q.objective))+
  '<div class="split"><article class="card"><h2>Learn</h2><p>'+esc(q.lesson)+'</p><h2 class="rule">Worked example</h2><p class="case">'+esc(q.worked)+'</p><h2 class="rule">Check yourself</h2><form data-form="lesson" data-id="'+q.id+'">'+mc(q)+'<button class="primary">Check answer</button></form><div id="result" aria-live="polite"></div></article>'+
- '<aside class="card"><span class="tag">'+(state.completed[q.id]?'Complete':'In progress')+'</span><h2>Next step</h2><p>Mark complete after you can explain the answer in your own words.</p>'+button('complete',state.completed[q.id]?'Mark incomplete':'Mark complete','',q.id)+'<div class="bar">'+(following?link('lesson/'+following.id,'Next lesson →'):link('learn/'+q.topic,'Back to topic'))+'</div></aside></div>';
+ '<aside class="card"><span class="tag">'+(state.completed[q.id]?'Complete':'In progress')+'</span><h2>Next step</h2><p>Mark complete after you can explain the answer in your own words.</p>'+button('complete',state.completed[q.id]?'Mark incomplete':'Mark complete','',q.id)+'<div class="bar">'+(following?link('lesson/'+following.id,'Next lesson →'):link('learn/'+q.topic,'Back to topic'))+' '+link('library/'+topic(q.topic)[3],'Book companion')+'</div></aside></div>';
 }
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function randomQuestion(t){
@@ -147,22 +229,53 @@ function studio(id){
  '<aside class="card"><h2>Your bank</h2><p>'+state.problems.length+' / 150 problems stored.</p><div class="bar">'+button('export','Export questions')+'</div><label for="importfile">Import a Folio question bank</label><input type="file" id="importfile" accept="application/json,.json"><p class="small">Only share questions you wrote or have permission to share. A share link contains the question and solution; it does not publish to a feed.</p>'+
  state.problems.map(x=>'<div class="entry rule"><strong>'+esc(x.title)+'</strong><div class="bar">'+button('start','Practice','','authored/'+x.id)+link('studio/'+x.id,'Edit')+button('share-problem','Share link','',x.id)+button('remove','Delete','',x.id)+'</div></div>').join('')+'</aside></div>';
 }
+function crumbs(items){
+ return '<nav class="breadcrumbs" aria-label="Breadcrumb"><ol class="crumb-list">'+items.map(([title,to])=>to?'<li><a href="#'+to+'">'+esc(title)+'</a></li>':'<li aria-current="page">'+esc(title)+'</li>').join('')+'</ol></nav>';
+}
+function privatePdf(){
+ return '<details class="entry"><summary>Open a personal PDF</summary><p class="small">Choose a copy already on your device. The browser opens it locally; it is not uploaded or served by Folio.</p><form data-form="pdf"><label for="localpdf">Your PDF</label><input type="file" id="localpdf" accept="application/pdf,.pdf" required><button>Open locally</button></form></details>';
+}
 function library(v){
  const source='https://www.cfainstitute.org/sites/default/files/2027levelitopicoutline_online.pdf';
- const vols=window.folioVolumes, rows=window.folioBookIndex;
- const volume=vols.find(x=>x[0]===v);
- return head('SOURCE BOOK · 2026 EDITION',volume?esc(volume[1]):'Your book, indexed','The 2026 reading guide is separate from the updated 2027 teaching roadmap. No publisher PDF, excerpts or question-bank items are hosted.')+
- '<div class="bar">'+(volume?link('library','← All volumes'):'')+'<a class="button" href="'+source+'">Official 2027 outline ↗</a></div>'+
- (volume?'<div class="split"><section class="card"><h2>Vol. '+v+' · Reading map</h2><p>Page numbers are the printed pages from the existing 2026 guide. PDF viewer page numbers can differ.</p>'+rows.filter(x=>x[0]===v).map(x=>'<div class="task"><strong>'+esc(x[3])+'</strong><span>p. '+esc(x[2])+'</span></div>').join('')+'</section><aside class="card"><h2>Open your own copy</h2><p>Choose a PDF already on your device. It opens locally, isn’t uploaded, and isn’t added to the site.</p><form data-form="pdf"><label for="localpdf">Your PDF</label><input type="file" id="localpdf" accept="application/pdf,.pdf" required><button>Open PDF in new tab ↗</button></form></aside></div>':
- '<div class="card entry"><label for="booksearch">Search all '+rows.length+' module titles</label><input type="search" id="booksearch" placeholder="Try bond valuation"><div id="bookmatches" aria-live="polite"></div></div><div class="grid">'+vols.map(x=>'<article class="card"><span class="tag">Vol. '+x[0]+'</span><h3>'+esc(x[1])+'</h3><p>'+rows.filter(r=>r[0]===x[0]).length+' module references</p>'+link('library/'+x[0],'View reading map')+'</article>').join('')+'</div>');
+ const volume=volumes.find(x=>x[0]===v);
+ const rows=bookRows.filter(r=>r[0]===v);
+ const note=edition+' module titles and printed pages are references. Folio’s explanations and questions are independently written; publisher books are not hosted.';
+ return crumbs([['Catalog','catalog'],['Reading companion',volume?'library':null],...(volume?[[volume[1]]]:[])])+
+  head('READING COMPANION / '+esc(edition),volume?esc(volume[1]):'A guide beside the book',note)+
+  '<div class="bar"><a class="button" href="./reader.html">Read the field notes</a><a class="button" href="'+source+'">Official 2027 outline</a>'+(volume?link('learn/'+mappedTopic(v)?.[0],'Study this topic'):'')+'</div>'+
+  (volume?'<div class="split reading-grid"><section class="card"><h2>Volume '+v+' modules</h2><p class="catalog-note">Printed pages and file-viewer page numbers may differ.</p><div class="catalog-results"><ul class="result-list">'+rows.map(r=>'<li><div><a href="#'+readingRoute(r)+'">'+esc(r[3])+'</a><small>Module '+esc(r[1])+' · printed p. '+esc(r[2])+'</small></div><span class="result-kind">'+(guideFor(r)?'Original guide':'Reference')+'</span></li>').join('')+'</ul></div></section><aside class="card reading-aside"><h2>How to use it</h2><p>Read the explanation, try the quick check, then go to your book to go deeper.</p>'+privatePdf()+'</aside></div>':
+  '<div class="card entry"><label for="booksearch">Search all '+bookRows.length+' module titles</label><input type="search" id="booksearch" placeholder="Try bond valuation"><div id="bookmatches" aria-live="polite"></div></div><div class="grid">'+volumes.map(x=>'<article class="card"><span class="tag">Vol. '+x[0]+'</span><h3>'+esc(x[1])+'</h3><p>'+bookRows.filter(r=>r[0]===x[0]).length+' module references</p>'+link('library/'+x[0],'Open volume')+'</article>').join('')+'</div>');
+}
+function reading(v,n){
+ const row=bookRows.find(r=>r[0]===v&&r[1]===n);
+ if(!row)return head('READING COMPANION','Module not found','Use the volume list or search for the title. This link may point to a different edition.')+link('library','Browse volumes');
+ const vol=volumes.find(x=>x[0]===v), rTopic=mappedTopic(v), g=guideFor(row);
+ const items=bookRows.filter(r=>r[0]===v), i=items.indexOf(row);
+ const hints=norm(row[3]).split(' ').filter(w=>w.length>3);
+ const score=q=>hints.filter(w=>norm(q.title+' '+q.objective).includes(w)).length;
+ const lessons=rTopic?td(rTopic[0]).slice().sort((a,b)=>score(b)-score(a)).slice(0,3):[];
+ const label=edition+' / VOLUME '+v+' / MODULE '+n;
+ return crumbs([['Catalog','catalog'],['Reading companion','library'],[vol?.[1]||'Volume '+v,'library/'+v],[row[3]]])+
+ head(esc(label),esc(row[3]),(g?'An independent guide to study alongside the book.':'An indexed reading reference; an original guide isn’t available for this module yet.')+' Printed reference: page '+esc(row[2])+'.')+
+  '<div class="split reading-grid"><article class="card reading-text">'+(g?
+   '<section class="guide-block"><p class="stage-label">01 / CONCEPT</p><h2>The idea</h2><p class="case">'+esc(g[0])+'</p></section>'+
+   '<section class="guide-block worked"><p class="stage-label">02 / APPLICATION</p><h2>Try it in context</h2><p class="case">'+esc(g[1])+'</p></section>'+
+   '<section class="guide-block"><p class="stage-label">03 / SELF-CHECK</p><h2>Check yourself</h2><p class="case">'+esc(g[2])+'</p><details class="reading-review"><summary>Reveal answer</summary><p class="case">'+esc(g[3])+'</p></details></section>':
+   '<section class="guide-block"><h2>Keep learning</h2><p>Open your own copy at the printed page, or follow a worked lesson from the same topic.</p></section>')+
+  '</article><aside class="card reading-aside"><p class="stage-label">NEXT STEPS</p><h2>Study this topic</h2>'+
+  (lessons.length?'<ul>'+lessons.map(q=>'<li><a href="#lesson/'+q.id+'">'+esc(q.title)+'</a></li>').join('')+'</ul>':'')+
+  '<div class="bar">'+(rTopic?link('practice/'+rTopic[0],'Practice this topic'):'')+
+  (g?'<a class="button" href="./reader.html#reading-'+v+'-'+n+'">Printable notes</a>':'')+'</div>'+privatePdf()+'</aside></div>'+
+  '<nav class="reading-next" aria-label="Module navigation">'+(items[i-1]?link(readingRoute(items[i-1]),'Previous module'):link('library/'+v,'All modules'))+(items[i+1]?link(readingRoute(items[i+1]),'Next module'):link('library/'+v,'Back to volume'))+'</nav>';
 }
 function support(){return head('KEEP FOLIO FREE','Support the project','Lessons and practice are available without payment. Tips are entirely optional.')+
  (coffee?'<a class="button primary" href="'+esc(coffee)+'" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>':'<p class="card sheet">The owner hasn’t configured a support link in this local copy. No payment is collected here.</p>');}
 function render(focus=false){
- const [view, id]=route(); clearInterval(timer);
- document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+view||(view==='lesson'&&a.hash==='#learn'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+ const [view,id,module]=route();clearInterval(timer);
+ document.querySelectorAll('.top nav a,.header-action').forEach(a=>{if(a.hash==='#'+view||(view==='lesson'&&a.hash==='#learn')||(view==='path'&&a.hash==='#start')||((view==='reading'||view==='library')&&a.hash==='#catalog'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
  const q=starter.find(x=>x.id===id);
- main.innerHTML=view==='learn'?roadmap(topic(id)):view==='lesson'&&q?lesson(q):view==='practice'?practice(id):view==='studio'?studio(id):view==='library'?library(Number(id)):view==='support'?support():view==='share'?shareView(id):home();
+ main.innerHTML=view==='learn'?roadmap(topic(id)):view==='lesson'&&q?lesson(q):view==='practice'?practice(id):view==='studio'?studio(id):view==='start'||view==='path'?paths(id):view==='catalog'?catalog(id):view==='library'?library(Number(id)):view==='reading'?reading(Number(id),Number(module)):view==='support'?support():view==='share'?shareView(id):home();
+ if(view==='catalog')renderCatalog();
  if(focus)main.focus({preventScroll:true});
  if(view==='practice'&&quiz?.end&&!quiz.result) {
   const tick=()=>{if(!quiz||quiz.result)return;const n=Math.max(0,Math.ceil((quiz.end-Date.now())/1000)), el=document.querySelector('#clock');if(el)el.textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0');if(!n){quiz.expired=true;finish();}};
@@ -227,13 +340,16 @@ main.addEventListener('submit',e=>{
  }
 });
 main.addEventListener('input',e=>{
+ if(e.target.id==='catalog-query'){updateCatalogLocation();return;}
  if(e.target.id!=='booksearch')return;
- const term=e.target.value.trim().toLowerCase(), el=document.querySelector('#bookmatches');
+ const term=norm(e.target.value), el=document.querySelector('#bookmatches');
  if(term.length<2){el.innerHTML='';return;}
- const matches=window.folioBookIndex.filter(r=>r[3].toLowerCase().includes(term));
- el.innerHTML='<p>'+matches.length+' matching modules'+(matches.length>12?' · showing the first 12':'')+'</p>'+matches.slice(0,12).map(r=>'<div class="task"><a href="#library/'+r[0]+'">'+esc(r[3])+'</a><span>Vol. '+r[0]+' · p. '+r[2]+'</span></div>').join('');
+ const matches=bookRows.filter(r=>norm(r[3]).includes(term));
+ el.innerHTML='<p>'+matches.length+' matching modules'+(matches.length>12?' · showing the first 12':'')+'</p>'+matches.slice(0,12).map(r=>'<div class="task"><a href="#'+readingRoute(r)+'">'+esc(r[3])+'</a><span>Vol. '+esc(r[0])+' · p. '+esc(r[2])+'</span></div>').join('');
 });
 main.addEventListener('change',async e=>{
+ if(e.target.id==='catalog-topic'||e.target.id==='catalog-kind'){updateCatalogLocation();return;}
+ if(e.target.id==='mini-rate'){const {path,end}=compound(Number(e.target.value));document.querySelector('#mini-curve').setAttribute('d',path);document.querySelector('#mini-value').textContent='₹10,000 becomes ₹'+end+' in 5 years.';return;}
  if(e.target.id!=='importfile')return;
  const f=e.target.files[0];
  if(!f||f.size>1_000_000){msg('Use a Folio JSON question bank under 1 MB.');return;}
@@ -245,6 +361,7 @@ main.addEventListener('change',async e=>{
   state.problems.push(...list);const ok=save();render(true);if(ok)msg(list.length+' problem(s) imported.');
  }catch{msg('That file is not a valid Folio question bank.');}
 });
+document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();main.focus();main.scrollIntoView();});
 window.addEventListener('hashchange',()=>{quiz=null;render(true);window.scrollTo(0,0);});
 fetch('./settings.json').then(r=>r.json()).then(x=>{coffee=x.coffee;if(route()[0]==='support')render();}).catch(()=>{});
 render();

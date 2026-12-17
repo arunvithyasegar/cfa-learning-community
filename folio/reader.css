@@ -1,0 +1,45 @@
+.reader{max-width:920px}
+.reader-provenance{border-left:.28rem solid var(--accent)}
+.reader-toc{margin-block:1.5rem;border-block:1px solid var(--border);padding:1rem 0}
+.reader-toc>ul{columns:2;column-gap:2rem}
+.reader-toc>ul>li{break-inside:avoid;margin-block:.4rem}
+.reader-toc>ul>li>a{font-weight:700}
+.reader-toc ul ul{margin-top:.3rem}
+.reader-volume{margin-block:2rem}
+.reader-volume h2,.reader-note,.reader-toc h2{scroll-margin-block-start:1rem}
+.reader-note{margin-block:1rem;padding:clamp(1rem,4vw,2rem)}
+.reader-note:target{outline:2px solid var(--accent);outline-offset:3px}
+.reader-note h3{font-family:Georgia,serif;font-size:clamp(1.3rem,3vw,1.7rem);font-weight:600}
+.reader-note h4{margin:.9rem 0 .3rem}
+.reader-note details{border-top:1px solid var(--border);padding-top:.85rem}
+.reader-note details p{margin-top:.55rem}
+.preserve-lines{white-space:pre-line}
+.bond-grid{display:grid;grid-template-columns:minmax(16rem,.85fr) minmax(0,1.4fr);gap:1rem;align-items:start}
+.bond-grid p{max-width:65ch}
+.bond-inputs{display:grid;grid-template-columns:1fr 1fr;gap:.35rem 1rem}
+.bond-result{font-variant-numeric:tabular-nums;font-family:Georgia,serif;font-size:clamp(1.9rem,5vw,2.75rem);color:var(--accent);display:block}
+.bond-note{margin-block:1rem}
+.bond-table-wrap{overflow-x:auto;margin:1rem 0 .65rem}
+.bond-table{border-collapse:collapse;min-width:100%;font-variant-numeric:tabular-nums}
+.bond-table caption{text-align:left;font-weight:700;padding:.4rem 0 .5rem}
+.bond-table th,.bond-table td{text-align:right;padding:.45rem .55rem;border-bottom:1px solid var(--border);white-space:nowrap}
+.bond-table thead,.bond-table tfoot{background:var(--soft)}
+.bond-table tbody th{text-align:center}
+.bond-table th:first-child{text-align:left}
+.bond-example{margin-top:1.4rem}
+@media(max-width:700px){.reader-toc>ul{columns:1}.bond-grid{grid-template-columns:1fr}}
+@media(max-width:390px){.bond-inputs{grid-template-columns:1fr}}
+@media print{
+  body{background:white;color:#000;font:11pt Georgia,serif}
+  .top,.skip,.back-to-contents,footer{display:none}
+  main.reader{width:auto;max-width:none;margin:0}
+  .reader-note,.reader-provenance{border:0;background:white;padding:.2rem 0;color:#000}
+  .reader-note p,.muted{color:#111}
+  .reader h1{font-size:26pt}
+  .reader h2{font-size:19pt}
+  .reader h3{font-size:14pt}
+  .reader h2,.reader h3,.reader h4{break-after:avoid}
+  .reader a{color:#000}
+  .reader-toc{break-after:page}
+  .reader-volume + .reader-volume{break-before:page}
+}
