@@ -4,6 +4,10 @@ CFA Community is a focused learning home for CFA candidates at every level. The 
 
 The Level I map is informed by private reference material supplied by the project owner. See [`references/README.md`](references/README.md) for the copyright-safe contribution policy.
 
+## Folio Study Lab
+
+[Open Folio](https://arunvithyasegar.github.io/cfa-learning-community/folio/) for original Level I lessons and worked questions, interactive practice, and a problem studio. Folio saves progress and custom questions in your browser, with no sign-in. The book index references the 2026 edition and opens only copies already on your device. It does not contain books or publisher question banks. The lesson roadmap uses 2027 topic names and is not full curriculum coverage.
+
 ## Included
 
 - CFA Level I curriculum overview
