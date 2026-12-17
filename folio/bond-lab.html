@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore how a change in yield affects a fixed-rate bond with original Folio exercises.">
+  <title>Bond Pricing Lab | Folio</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./reader.css">
+  <script type="module" src="./bond-lab.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a href="./" class="brand"><span class="mark" aria-hidden="true">F</span><span>Folio<small>STUDY LAB</small></span></a>
+    <nav aria-label="Main"><a href="./">Study Lab</a><a href="./reader.html">Reader</a><a href="./bond-lab.html" aria-current="page">Bond Lab</a></nav>
+  </header>
+  <main id="main" tabindex="-1" class="reader">
+    <header class="head">
+      <p class="eyebrow">Fixed income · interactive exercise</p>
+      <h1>Bond pricing lab</h1>
+      <p class="muted">A bond promises the same payments even when investors demand a different yield. Change one input and see what happens to the value today.</p>
+    </header>
+    <noscript><p class="card">Enable JavaScript to vary the inputs. The worked example and formula below are readable without it.</p></noscript>
+    <div class="bond-grid">
+      <form id="bond-form" class="card" hidden aria-describedby="bond-assumptions">
+        <h2>Set the terms</h2>
+        <div class="bond-inputs">
+          <label for="par">Face value <input id="par" name="par" type="number" step="any" min="0.01" max="100000000" value="1000" required></label>
+          <label for="coupon">Annual coupon % <input id="coupon" name="coupon" type="number" step="any" min="0" max="50" value="5" required></label>
+          <label for="yield">Annual yield % <input id="yield" name="yield" type="number" step="any" min="0" max="50" value="7" required></label>
+          <label for="years">Years to maturity <input id="years" name="years" type="number" step="1" min="1" max="50" value="3" required></label>
+        </div>
+        <button class="primary" type="submit">Calculate price</button>
+        <p id="bond-error" role="alert"></p>
+        <p id="bond-assumptions" class="muted small">One coupon at the end of each year. Principal repaid at the end of the final year. Values use generic currency units.</p>
+      </form>
+      <section id="bond-results" class="card" hidden aria-labelledby="bond-results-heading">
+        <h2 id="bond-results-heading">Price today</h2>
+        <div aria-live="polite" aria-atomic="true">
+          <output class="bond-result" id="bond-price" for="par coupon yield years">—</output>
+          <p id="bond-commentary" class="muted"></p>
+        </div>
+        <div class="bond-table-wrap" role="region" aria-label="Cash-flow table" tabindex="0">
+          <table class="bond-table">
+            <caption>Discounting each payment to today</caption>
+            <thead><tr><th scope="col">Year</th><th scope="col">Coupon</th><th scope="col">Principal</th><th scope="col">Present value</th></tr></thead>
+            <tbody id="bond-flows"></tbody>
+            <tfoot><tr><th scope="row" colspan="3">Bond price</th><td id="bond-total"></td></tr></tfoot>
+          </table>
+        </div>
+        <p class="muted small">Rows are rounded for display. The bond price uses unrounded values.</p>
+      </section>
+    </div>
+    <article class="card bond-example">
+      <h2>Do it by hand</h2>
+      <p>A three-year bond with a face value of 1,000 and a 5% annual coupon pays 50, 50, then 1,050. At a 7% yield, discount those payments by one, two, and three years: <span class="number">50 ÷ 1.07 + 50 ÷ 1.07² + 1,050 ÷ 1.07³ ≈ 947.51</span>.</p>
+      <h3>Try this</h3>
+      <p>Leave coupon and maturity unchanged and lower the yield to 5%, then 4%. Before you calculate, predict when the price will trade at par, and when it will trade above par.</p>
+      <details><summary>Reveal the prediction</summary><p>At 5% the price equals 1,000. At 4% the price is higher than 1,000 because the bond pays more than the prevailing yield on an equivalent par bond.</p></details>
+      <p class="small">This simplified, fixed-rate bond is valued on a coupon date using scheduled payments through maturity. It excludes default, calls, accrued interest, fees and tax. Holding to maturity does not guarantee the modeled yield: payment, sale before maturity, and reinvestment outcomes can differ. This is an educational example, not investment advice.</p>
+    </article>
+  </main>
+  <footer><p>Independent Level I study aid. Not affiliated with or endorsed by CFA Institute. <a href="./reader.html">Continue in the reader</a>.</p></footer>
+</body></html>

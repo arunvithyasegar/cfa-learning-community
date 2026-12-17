@@ -2,11 +2,13 @@
 
 CFA Community is a focused learning home for CFA candidates at every level. The first release is a lightweight, responsive LMS landing experience for CFA Level I, with the content model ready to expand to Levels II and III.
 
-The Level I map is informed by private reference material supplied by the project owner. See [`references/README.md`](references/README.md) for the copyright-safe contribution policy.
+The Level I topic roadmap draws on the official exam outline. See [`references/README.md`](references/README.md) for the copyright-safe contribution policy.
 
 ## Folio Study Lab
 
-[Open Folio](https://arunvithyasegar.github.io/cfa-learning-community/folio/) for original Level I lessons and worked questions, interactive practice, and a problem studio. Folio saves progress and custom questions in your browser, with no sign-in. The book index references the 2026 edition and opens only copies already on your device. It does not contain books or publisher question banks. The lesson roadmap uses 2027 topic names and is not full curriculum coverage.
+[Open Folio](https://arunvithyasegar.github.io/cfa-learning-community/folio/) for 60 original Level I lessons, practice, and a problem studio. Choose a learning path, search the catalog, or use the reading companion for 103 original notes mapped to the 2027 printed curriculum. Progress and custom questions are saved locally in your browser.
+
+[Read the printable field notes](https://arunvithyasegar.github.io/cfa-learning-community/folio/reader.html) without JavaScript or [try the bond-pricing lab](https://arunvithyasegar.github.io/cfa-learning-community/folio/bond-lab.html). No publisher textbooks or question banks are included. See [curriculum coverage and source boundaries](CURRICULUM-2027.md).
 
 ## Included
 
